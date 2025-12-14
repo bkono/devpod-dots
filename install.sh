@@ -97,6 +97,12 @@ if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
   mise use -g pnpm@latest
 fi
 
+echo "Ensuring Go is installed..."
+if ! command -v go >/dev/null 2>&1; then
+  echo "go not found. Installing Go..."
+  mise use -g go@1.23
+fi
+
 echo "Installing cli tools..."
 mise use -g delta -y
 mise use -g eza -y
