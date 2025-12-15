@@ -97,6 +97,10 @@ if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
   mise use -g pnpm@latest
 fi
 
+echo "Installing BEAM toolchain..."
+mise use -g erlang@28.3 -y
+mise use -g elixir@1.19 -y
+
 echo "Installing cli tools..."
 mise use -g delta -y
 mise use -g eza -y
